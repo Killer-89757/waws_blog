@@ -1,0 +1,25 @@
+.tags-dashboard
+  - const tags = site.tags.sort('length', -1).data
+  - const counts = tags.map(tag => tag.length)
+  - const maxCount = Math.max.apply(null, counts.length ? counts : [1])
+  - const minCount = Math.min.apply(null, counts.length ? counts : [1])
+  .tag-wall-card
+    .tag-wall-title
+      i.fas.fa-tags
+      span 文章标签
+
+    .tag-chip-list
+      each tag, index in tags
+        a.tag-chip(class=`tag-chip-${index % 12}` href=url_for(tag.path))
+          span= tag.name
+          sup= tag.length
+
+  .tag-cloud-card
+    .tag-cloud-canvas
+      each tag, index in tags
+        - const weight = maxCount === minCount ? 0.5 : (tag.length - minCount) / (maxCount - minCount)
+        - const fontSize = (16 + weight * 34).toFixed(1)
+        - const opacity = (0.45 + weight * 0.5).toFixed(2)
+        - const rotate = [-6, -3, 0, 3, 6][index % 5]
+        a.tag-cloud-token(class=`tag-cloud-token-${index % 8}` href=url_for(tag.path) style=`font-size:${fontSize}px;opacity:${opacity};transform:rotate(${rotate}deg);`)
+          span= tag.name

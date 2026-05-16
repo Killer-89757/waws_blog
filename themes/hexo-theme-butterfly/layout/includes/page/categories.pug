@@ -1,0 +1,34 @@
+.category-dashboard
+  - const allCategories = site.categories.sort('length', -1).data
+  - const parentCategories = allCategories.filter(category => !category.parent)
+  .category-hero
+    .category-hero-icon
+      i.fas.fa-folder-open
+    .category-hero-text
+      h2 文章分类
+      p #{site.categories.length} 个分类 / 按层级归类
+
+  .category-panel
+    .category-panel-title
+      i.fas.fa-sitemap
+      span 分类目录
+
+    .category-groups
+      each category, index in parentCategories
+        - const children = allCategories.filter(item => item.parent === category._id)
+        details.category-group(open=index < 2)
+          summary.category-group-head
+            a.category-group-name(href=url_for(category.path))
+              span= category.name
+              em (#{category.length})
+            i.fas.fa-chevron-down
+
+          if children.length
+            ul.category-child-list
+              each child in children
+                li
+                  a.category-child-link(href=url_for(child.path))
+                    span= child.name
+                    em (#{child.length})
+          else
+            .category-empty 暂无子分类
